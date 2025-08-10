@@ -1,0 +1,1154 @@
+-- Obfuscated by Bebas Obfuscator V.1 
+
+
+local b64_chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
+local function lIlIIlIllIIl(data)
+    data = string.gsub(data, '[^'..b64_chars..'=]', '')
+    return (data:gsub('.', function(x)
+        if (x == '=') then return '' end
+        local r,f='',(b64_chars:find(x)-1)
+        for i=6,1,-1 do r=r..(f%2^i-f%2^(i-1)>0 and '1' or '0') end
+        return r;
+    end):gsub('%d%d%d?%d?%d?%d?%d?%d?', function(x)
+        if (#x ~= 8) then return '' end
+        local c=0
+        for i=1,8 do c=c+(x:sub(i,i)=='1' and 2^(8-i) or 0) end
+        return string.char(c)
+    end))
+end
+
+local function lllIlIII(id)
+    return lIlIIlIllIIl(lllIIlII[id])
+end
+
+local lllIIlII = {
+  [1] = "TG9hZGluZ1VJ";
+  [2] = "RG9vcg==";
+  [3] = "aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL0FydGljbGVzLUh1Yi9ST0JMT1hTY3JpcHQvcmVmcy9oZWFkcy9tYWluL1RyYW5zbGF0aW9uL1RyYW5zbGF0aW9uLmx1YQ==";
+  [4] = "RW5nbGlzaA==";
+  [5] = "RW5nbGlzaA==";
+  [6] = "RW5nbGlzaA==";
+  [7] = "aHR0cHM6Ly9wYXN0ZWZ5LmFwcC95YXZBamdYMy9yYXc=";
+  [8] = "Q291bnRyeQ==";
+  [9] = "RW5nbGlzaA==";
+  [10] = "TWFpbg==";
+  [11] = "TWlzYw==";
+  [12] = "RXNw";
+  [13] = "SW5mb3JtYXRpb24=";
+  [14] = "X19uYW1lY2FsbA==";
+  [15] = "U2NyZWVjaA==";
+  [16] = "RmlyZVNlcnZlcg==";
+  [17] = "Q2x1dGNoSGVhcnRiZWF0";
+  [18] = "RmlyZVNlcnZlcg==";
+  [19] = "TW9kZWw=";
+  [20] = "U2NyZWVjaA==";
+  [21] = "Q2xpZW50TW9kdWxlcw==";
+  [22] = "RW50aXR5TW9kdWxlcw==";
+  [23] = "R2FtZURhdGE=";
+  [24] = "Rmxvb3I=";
+  [25] = "TWluZXM=";
+  [26] = "SG90ZWw=";
+  [27] = "QmFja2Rvb3I=";
+  [28] = "SHVtYW5vaWRSb290UGFydA==";
+  [29] = "aHR0cHM6Ly9naXRodWIuY29tL0Zvb3RhZ2VzdXMvV2luZFVJL3JlbGVhc2VzL2xhdGVzdC9kb3dubG9hZC9tYWluLmx1YQ==";
+  [30] = "RG9vcg==";
+  [31] = "ZG9vci1vcGVu";
+  [32] = "QXJ0aWNsZSBIdWI=";
+  [33] = "RGFyaw==";
+  [34] = "TWFpbg==";
+  [35] = "TWlzYw==";
+  [36] = "RXNw";
+  [37] = "SW5mbw==";
+  [38] = "SW5mb3JtYXRpb24=";
+  [39] = "TWFpbg==";
+  [40] = "RnVsbGJyaWdodA==";
+  [41] = "VG9nZ2xl";
+  [42] = "SW5zdGFudCBQcm9tcHQ=";
+  [43] = "VG9nZ2xl";
+  [44] = "UHJveGltaXR5UHJvbXB0";
+  [45] = "UHJveGltaXR5UHJvbXB0";
+  [46] = "QW50aQ==";
+  [47] = "TGVmdA==";
+  [48] = "QW50aSBTY3JlZWNo";
+  [49] = "VG9nZ2xl";
+  [50] = "QXV0byBDbHV0Y2ggSGVhcnQgV2lu";
+  [51] = "VG9nZ2xl";
+  [52] = "QW50aSBIYWx0";
+  [53] = "VG9nZ2xl";
+  [54] = "U2hhZGU=";
+  [55] = "X1NoYWRl";
+  [56] = "X1NoYWRl";
+  [57] = "U2hhZGU=";
+  [58] = "QW50aSBFeWVzIC8gQmFja2Rvb3JMb29rbWFu";
+  [59] = "VG9nZ2xl";
+  [60] = "RXllcw==";
+  [61] = "UmVwbGljYXRlZFN0b3JhZ2U=";
+  [62] = "UmVtb3Rlc0ZvbGRlcg==";
+  [63] = "UmVwbGljYXRlZFN0b3JhZ2U=";
+  [64] = "UmVtb3Rlc0ZvbGRlcg==";
+  [65] = "TW90b3JSZXBsaWNhdGlvbg==";
+  [66] = "QmFja2Rvb3JMb29rbWFu";
+  [67] = "UmVwbGljYXRlZFN0b3JhZ2U=";
+  [68] = "RW50aXR5SW5mbw==";
+  [69] = "UmVwbGljYXRlZFN0b3JhZ2U=";
+  [70] = "RW50aXR5SW5mbw==";
+  [71] = "TW90b3JSZXBsaWNhdGlvbg==";
+  [72] = "TWlzYw==";
+  [73] = "Q2hvb3NlIEVudGl0eQ==";
+  [74] = "UnVzaA==";
+  [75] = "U2Vlaw==";
+  [76] = "RXllcw==";
+  [77] = "V2luZG93";
+  [78] = "TG9va01hbg==";
+  [79] = "QmFja2Rvb3JSdXNo";
+  [80] = "R2lnZ2xl";
+  [81] = "R2xvb21iYXRTd2FybQ==";
+  [82] = "QW1idXNo";
+  [83] = "QS02MA==";
+  [84] = "QS0xMjA=";
+  [85] = "UnVzaA==";
+  [86] = "Tm90aWZpY2F0aW9uIEVudGl0eQ==";
+  [87] = "VG9nZ2xl";
+  [88] = "IFNwYXduISE=";
+  [89] = "NjkwOA==";
+  [90] = "VGV4dENoYXRTZXJ2aWNl";
+  [91] = "IFNwYXduISE=";
+  [92] = "R2V0IENvZGUgTGlicmFyeQ==";
+  [93] = "UGVybVVJ";
+  [94] = "SGludHM=";
+  [95] = "Xw==";
+  [96] = "Xw==";
+  [97] = "Xw==";
+  [98] = "Xw==";
+  [99] = "Xw==";
+  [100] = "VUk=";
+  [101] = "SW1hZ2VMYWJlbA==";
+  [102] = "SW1hZ2U=";
+  [103] = "SW1hZ2VMYWJlbA==";
+  [104] = "VGV4dExhYmVs";
+  [105] = "VG9vbA==";
+  [106] = "TGlicmFyeUhpbnRQYXBlcg==";
+  [107] = "Q29kZTog";
+  [108] = "ODIzNA==";
+  [109] = "VGV4dENoYXRTZXJ2aWNl";
+  [110] = "UGFkbG9jaw==";
+  [111] = "UmVwbGljYXRlZFN0b3JhZ2U=";
+  [112] = "UmVtb3Rlc0ZvbGRlcg==";
+  [113] = "UmVwbGljYXRlZFN0b3JhZ2U=";
+  [114] = "UmVtb3Rlc0ZvbGRlcg==";
+  [115] = "TFA=";
+  [116] = "SW5wdXQgQ2hhdA==";
+  [117] = "OTAwMA==";
+  [118] = "c3BlYWtlcg==";
+  [119] = "SW5wdXQ=";
+  [120] = "WW91ciBDaGF0Li4u";
+  [121] = "Tm90aWZpY2F0aW9uIENoYXQ=";
+  [122] = "VG9nZ2xl";
+  [123] = "QWN0aXZhdGVFdmVudFByb21wdA==";
+  [124] = "QXdlc29tZVByb21wdA==";
+  [125] = "RnVzZXNQcm9tcHQ=";
+  [126] = "SGVyYlByb21wdA==";
+  [127] = "TGV2ZXJQcm9tcHQ=";
+  [128] = "TG9vdFByb21wdA==";
+  [129] = "TW9kdWxlUHJvbXB0";
+  [130] = "U2t1bGxQcm9tcHQ=";
+  [131] = "VW5sb2NrUHJvbXB0";
+  [132] = "VmFsdmVQcm9tcHQ=";
+  [133] = "QXV0byBMb290";
+  [134] = "VG9nZ2xl";
+  [135] = "UHJveGltaXR5UHJvbXB0";
+  [136] = "UHJveGltaXR5UHJvbXB0";
+  [137] = "UHJveGltaXR5UHJvbXB0";
+  [138] = "UHJveGltaXR5UHJvbXB0";
+  [139] = "SW50ZXJhY3Rpb25z";
+  [140] = "SW50ZXJhY3Rpb25z";
+  [141] = "V2Fsa3NwZWVk";
+  [142] = "V2Fsa1NwZWVk";
+  [143] = "VG9nZ2xl";
+  [144] = "SHVtYW5vaWQ=";
+  [145] = "RXNw";
+  [146] = "RXNwIEtleSAvIExldmVy";
+  [147] = "RXNwIEZ1c2U=";
+  [148] = "VG9nZ2xl";
+  [149] = "S2V5";
+  [150] = "TGV2ZXJGb3JHYXRl";
+  [151] = "RnVzZU9idGFpbg==";
+  [152] = "RXNwXw==";
+  [153] = "S2V5";
+  [154] = "RnVzZU9idGFpbg==";
+  [155] = "SGl0Ym94";
+  [156] = "TGV2ZXJGb3JHYXRl";
+  [157] = "RXNwX0hpZ2hsaWdodA==";
+  [158] = "RXNwX0hpZ2hsaWdodA==";
+  [159] = "RXNwX0hpZ2hsaWdodA==";
+  [160] = "RXNwX0hpZ2hsaWdodA==";
+  [161] = "SGlnaGxpZ2h0";
+  [162] = "RXNwX0hpZ2hsaWdodA==";
+  [163] = "RXNwX0hpZ2hsaWdodA==";
+  [164] = "RXNwX0hpZ2hsaWdodA==";
+  [165] = "RXNwX0d1aQ==";
+  [166] = "RXNwX0d1aQ==";
+  [167] = "VGV4dExhYmVs";
+  [168] = "RXNwX0d1aQ==";
+  [169] = "VGV4dExhYmVs";
+  [170] = "TGV2ZXJGb3JHYXRl";
+  [171] = "TGV2ZXI=";
+  [172] = "S2V5";
+  [173] = "S2V5";
+  [174] = "RnVzZU9idGFpbg==";
+  [175] = "RnVzZQ==";
+  [176] = "MTMyMDY=";
+  [177] = "XG5EaXN0YW5jZSAo";
+  [178] = "JS4wZg==";
+  [179] = "TGV2ZXJGb3JHYXRl";
+  [180] = "S2V5";
+  [181] = "RnVzZU9idGFpbg==";
+  [182] = "bSk=";
+  [183] = "MTM0NDE=";
+  [184] = "RXNwX0d1aQ==";
+  [185] = "VGV4dExhYmVs";
+  [186] = "RXNwX0d1aQ==";
+  [187] = "VGV4dExhYmVs";
+  [188] = "RXNwX0d1aQ==";
+  [189] = "QmlsbGJvYXJkR3Vp";
+  [190] = "RXNwX0d1aQ==";
+  [191] = "VGV4dExhYmVs";
+  [192] = "MTQxNTE=";
+  [193] = "VUlTdHJva2U=";
+  [194] = "RXNwX0d1aQ==";
+  [195] = "RXNwX0d1aQ==";
+  [196] = "S2V5";
+  [197] = "RnVzZU9idGFpbg==";
+  [198] = "SGl0Ym94";
+  [199] = "TGV2ZXJGb3JHYXRl";
+  [200] = "TW9kZWw=";
+  [201] = "RXNwIERvb3I=";
+  [202] = "VG9nZ2xl";
+  [203] = "Q3VycmVudFJvb21z";
+  [204] = "TW9kZWw=";
+  [205] = "RXNwXw==";
+  [206] = "Q3VycmVudFJvb21z";
+  [207] = "TW9kZWw=";
+  [208] = "RG9vcg==";
+  [209] = "RG9vcg==";
+  [210] = "RXNwX0hpZ2hsaWdodA==";
+  [211] = "RXNwX0hpZ2hsaWdodA==";
+  [212] = "RXNwX0hpZ2hsaWdodA==";
+  [213] = "RXNwX0hpZ2hsaWdodA==";
+  [214] = "SGlnaGxpZ2h0";
+  [215] = "RXNwX0hpZ2hsaWdodA==";
+  [216] = "RXNwX0hpZ2hsaWdodA==";
+  [217] = "RXNwX0hpZ2hsaWdodA==";
+  [218] = "RXNwX0d1aQ==";
+  [219] = "RXNwX0d1aQ==";
+  [220] = "VGV4dExhYmVs";
+  [221] = "RXNwX0d1aQ==";
+  [222] = "VGV4dExhYmVs";
+  [223] = "RG9vciA=";
+  [224] = "U2lnbg==";
+  [225] = "U3Rpbmtlcg==";
+  [226] = "U2lnblRleHQ=";
+  [227] = "XjAr";
+  [228] = "MTY4MTQ=";
+  [229] = "TG9jaw==";
+  [230] = "IChsb2NrKQ==";
+  [231] = "MTY4Njc=";
+  [232] = "MTY4NzQ=";
+  [233] = "XG5EaXN0YW5jZSAo";
+  [234] = "JS4wZg==";
+  [235] = "bSk=";
+  [236] = "MTY5OTk=";
+  [237] = "RXNwX0d1aQ==";
+  [238] = "VGV4dExhYmVs";
+  [239] = "RXNwX0d1aQ==";
+  [240] = "VGV4dExhYmVs";
+  [241] = "RXNwX0d1aQ==";
+  [242] = "QmlsbGJvYXJkR3Vp";
+  [243] = "RXNwX0d1aQ==";
+  [244] = "VGV4dExhYmVs";
+  [245] = "MTc3MTQ=";
+  [246] = "VUlTdHJva2U=";
+  [247] = "RXNwX0d1aQ==";
+  [248] = "RXNwX0d1aQ==";
+  [249] = "RXNwIEJvb2s=";
+  [250] = "VG9nZ2xl";
+  [251] = "TGl2ZUhpbnRCb29r";
+  [252] = "RXNwXw==";
+  [253] = "TGl2ZUhpbnRCb29r";
+  [254] = "RXNwX0hpZ2hsaWdodA==";
+  [255] = "RXNwX0hpZ2hsaWdodA==";
+  [256] = "RXNwX0hpZ2hsaWdodA==";
+  [257] = "RXNwX0hpZ2hsaWdodA==";
+  [258] = "SGlnaGxpZ2h0";
+  [259] = "RXNwX0hpZ2hsaWdodA==";
+  [260] = "RXNwX0hpZ2hsaWdodA==";
+  [261] = "RXNwX0hpZ2hsaWdodA==";
+  [262] = "RXNwX0d1aQ==";
+  [263] = "RXNwX0d1aQ==";
+  [264] = "VGV4dExhYmVs";
+  [265] = "RXNwX0d1aQ==";
+  [266] = "VGV4dExhYmVs";
+  [267] = "Qm9vaw==";
+  [268] = "MTk1MDU=";
+  [269] = "XG5EaXN0YW5jZSAo";
+  [270] = "JS4wZg==";
+  [271] = "bSk=";
+  [272] = "MTk2MzI=";
+  [273] = "RXNwX0d1aQ==";
+  [274] = "VGV4dExhYmVs";
+  [275] = "RXNwX0d1aQ==";
+  [276] = "VGV4dExhYmVs";
+  [277] = "RXNwX0d1aQ==";
+  [278] = "QmlsbGJvYXJkR3Vp";
+  [279] = "RXNwX0d1aQ==";
+};
+
+if game.Players.LocalPlayer.PlayerGui:FindFirstChild(lllIlIII(1)) and game.Players.LocalPlayer.PlayerGui.LoadingUI.Enabled == true then
+repeat task.wait() until game.Players.LocalPlayer.PlayerGui.LoadingUI.Enabled == false
+end
+wait(0.5)
+local IlTIl = (8274 * 4708) / 8274; -- Junk
+getgenv().TranslationCounter = nil
+Name = lllIlIII(2)
+local llIlIlIIIl, result = pcall(llllIIIlII()
+    return loadstring(game:HttpGet(lllIlIII(3)))()
+end)
+
+if llIlIlIIIl then
+    Translations = result
+else
+local nIlIl = (5125 * 9256) / 5125; -- Junk
+    TranslationCounter = lllIlIII(4)
+end
+local IlGIl = (7927 * 8789) / 7927; -- Junk
+if Translations[lllIlIII(5)] and Translations[lllIlIII(6)][Name] then
+local iIllI = (5297 * 1212) / 5297; -- Junk
+loadstring(game:HttpGet(lllIlIII(7)))()
+repeat task.wait() until TranslationCounter
+if game.CoreGui:FindFirstChild(lllIlIII(8)) then
+game.CoreGui.Country:Destroy()
+end
+local IlVIl = (7925 * 3939) / 7925; -- Junk
+end
+
+llllIIIlII Translation(Section, Text)
+	if TranslationCounter == lllIlIII(9) then
+		return Text
+	end
+	local lIllIlIlII = Translations[TranslationCounter]
+	if lIllIlIlII and lIllIlIlII[Name] and lIllIlIlII[Name][Section] and lIllIlIlII[Name][Section][Text] then
+		return lIllIlIlII[Name][Section][Text]
+local llIIT = (1312 * 1844) / 1312; -- Junk
+	else
+		return Text
+	end
+local lIlIc = (8788 * 2094) / 8788; -- Junk
+end
+Tran = {lllIlIII(10), lllIlIII(11), lllIlIII(12), lllIlIII(13)}
+local IIlml = (9194 * 7691) / 9194; -- Junk
+
+Screech = false
+ClutchHeart = false
+local IllIllIlII
+local IlWlI = (2582 * 7446) / 2582; -- Junk
+IllIllIlII = hookmetamethod(game,lllIlIII(14),newcclosure(llllIIIlII(self,...)
+    local IIlIlIllIl = {...}
+    local IIllllIIIl = getnamecallmethod()
+    if tostring(self) == lllIlIII(15) and IIllllIIIl == lllIlIII(16) and Screech == true then
+local IlIle = (6170 * 7822) / 6170; -- Junk
+        IIlIlIllIl[1] = true
+local IldIl = (3082 * 6370) / 3082; -- Junk
+        return IllIllIlII(self,unpack(IIlIlIllIl))
+    end
+local lIzlI = (1512 * 5450) / 1512; -- Junk
+    if tostring(self) == lllIlIII(17) and IIllllIIIl == lllIlIII(18) and ClutchHeart == true then
+        IIlIlIllIl[2] = true
+local IlIlK = (5160 * 3230) / 5160; -- Junk
+        return IllIllIlII(self,unpack(IIlIlIllIl))
+    end
+    return IllIllIlII(self,...)
+end))
+local vlIlI = (4594 * 4718) / 4594; -- Junk
+
+workspace.DescendantAdded:Connect(llllIIIlII(v)
+if v:IsA(lllIlIII(19)) and v.Name == lllIlIII(20) then
+v:Destroy()
+end
+end)
+
+------ Script --------
+local IlIlQ = (2080 * 2614) / 2080; -- Junk
+
+local llIlIIllII = game.ReplicatedStorage:WaitForChild(lllIlIII(21)):WaitForChild(lllIlIII(22))
+local lIlIIIlllI = game.ReplicatedStorage:WaitForChild(lllIlIII(23))
+local IlIlIlllII = lIlIIIlllI:WaitForChild(lllIlIII(24))
+local lIIlIllIlI = IlIlIlllII.Value == lllIlIII(25)
+local lllIIlIIlI = IlIlIlllII.Value == lllIlIII(26)
+local lllIIIIIll = IlIlIlllII.Value == lllIlIII(27)
+
+llllIIIlII Distance(pos)
+	if game.Players.LocalPlayer.Character:FindFirstChild(lllIlIII(28)) then
+		return (game.Players.LocalPlayer.Character.HumanoidRootPart.Position - pos).Magnitude
+	end
+local IlIlI = (6189 * 2026) / 6189; -- Junk
+end
+
+_G.GetOldBright = {
+local lIlyI = (4217 * 3043) / 4217; -- Junk
+	Brightness = game.Lighting.Brightness,
+	ClockTime = game.Lighting.ClockTime,
+	FogEnd = game.Lighting.FogEnd,
+	GlobalShadows = game.Lighting.GlobalShadows,
+	OutdoorAmbient = game.Lighting.OutdoorAmbient
+}
+local IlIlV = (5799 * 9868) / 5799; -- Junk
+
+---- Script ----
+local llVII = (5107 * 2011) / 5107; -- Junk
+
+local lllIlIIIIl = loadstring(game:HttpGet(lllIlIII(29)))()
+local IIEll = (8981 * 7035) / 8981; -- Junk
+local IllIIIlllI = lllIlIIIIl:CreateWindow({
+    Title = lllIlIII(30),
+    Icon = lllIlIII(31),
+local IlIlX = (2580 * 8480) / 2580; -- Junk
+    Folder = lllIlIII(32),
+    Size = UDim2.fromOffset(700, 320),
+    Transparent = true,
+local IlIla = (5727 * 8311) / 5727; -- Junk
+    Theme = lllIlIII(33),
+local lxIlI = (1726 * 1748) / 1726; -- Junk
+    SideBarWidth = 200,
+})
+local IIlln = (1746 * 7898) / 1746; -- Junk
+
+Tabs = {
+local lItlI = (8422 * 5376) / 8422; -- Junk
+    Tab = IllIIIlllI:Tab({Title = Translation(Tran[1], lllIlIII(34))}),
+    Tab1 = IllIIIlllI:Tab({Title = Translation(Tran[2], lllIlIII(35))}),
+    Tab2 = IllIIIlllI:Tab({Title = Translation(Tran[3], lllIlIII(36))}),
+    [lllIlIII(37)] = IllIIIlllI:Tab({Title = Translation(Tran[4], lllIlIII(38))}),
+}
+
+local IllllIIlII = Tabs.Tab
+local lIlllIIIIl = lllIlIII(39) 
+local lIIlq = (2731 * 5495) / 2731; -- Junk
+IllllIIlII:Toggle({
+    Title = Translation(lIlllIIIIl, lllIlIII(40)),
+    Type = lllIlIII(41),
+local llIsI = (7085 * 7197) / 7085; -- Junk
+    Default = false,
+    Callback = llllIIIlII(Value)
+_G.FullBright = Value
+while _G.FullBright do
+game.Lighting.Brightness = 2
+game.Lighting.ClockTime = 14
+game.Lighting.FogEnd = 100000
+game.Lighting.GlobalShadows = false
+game.Lighting.OutdoorAmbient = Color3.fromRGB(128, 128, 128)
+task.wait()
+local IllJI = (1727 * 9297) / 1727; -- Junk
+end
+for i, v in pairs(_G.GetOldBright) do
+game.Lighting[i] = v
+end
+local lIFlI = (8406 * 3878) / 8406; -- Junk
+    end
+})
+
+IllllIIlII:Toggle({
+local IlIXl = (9263 * 3240) / 9263; -- Junk
+    Title = Translation(lIlllIIIIl, lllIlIII(42)),
+    Type = lllIlIII(43),
+    Default = false,
+    Callback = llllIIIlII(Value)
+_G.NoCooldownProximity = Value
+if _G.NoCooldownProximity == true then
+for i, v in pairs(workspace:GetDescendants()) do
+if v.ClassName == lllIlIII(44) then
+local IllIv = (8683 * 6084) / 8683; -- Junk
+v.HoldDuration = 0
+end
+end
+CooldownProximity = workspace.DescendantAdded:Connect(llllIIIlII(Cooldown)
+if _G.NoCooldownProximity == true then
+if Cooldown:IsA(lllIlIII(45)) then
+local IlIQl = (8930 * 1452) / 8930; -- Junk
+Cooldown.HoldDuration = 0
+end
+end
+end)
+else
+local llPII = (2122 * 7532) / 2122; -- Junk
+if CooldownProximity then
+CooldownProximity:Disconnect()
+CooldownProximity = nil
+end
+end
+    end
+})
+local IlIlo = (6291 * 2100) / 6291; -- Junk
+
+IllllIIlII:Section({Title = Translation(lIlllIIIIl, lllIlIII(46)), TextXAlignment = lllIlIII(47), TextSize = 17})
+
+IllllIIlII:Toggle({
+local lFlII = (7775 * 2062) / 7775; -- Junk
+    Title = Translation(lIlllIIIIl, lllIlIII(48)),
+    Type = lllIlIII(49),
+    Default = false,
+local llInI = (5784 * 3312) / 5784; -- Junk
+    Callback = llllIIIlII(Value)
+_G.AntiScreech = Value
+Screech = Value
+    end
+local IlIlC = (3068 * 3719) / 3068; -- Junk
+})
+
+IllllIIlII:Toggle({
+    Title = Translation(lIlllIIIIl, lllIlIII(50)),
+    Type = lllIlIII(51),
+local lIlIn = (2764 * 1855) / 2764; -- Junk
+    Default = false,
+local IKllI = (3638 * 5097) / 3638; -- Junk
+    Callback = llllIIIlII(Value)
+ClutchHeart = Value
+    end
+})
+
+IllllIIlII:Toggle({
+    Title = Translation(lIlllIIIIl, lllIlIII(52)),
+    Type = lllIlIII(53),
+local ISllI = (8739 * 3548) / 8739; -- Junk
+    Default = false,
+local IlllI = (2430 * 8974) / 2430; -- Junk
+    Callback = llllIIIlII(Value)
+_G.NoHalt = Value
+local IllIlIIIll = llIlIIllII:FindFirstChild(lllIlIII(54)) or llIlIIllII:FindFirstChild(lllIlIII(55))
+if IllIlIIIll then
+    IllIlIIIll.Name = _G.NoHalt and lllIlIII(56) or lllIlIII(57)
+end
+    end
+})
+
+IllllIIlII:Toggle({
+    Title = Translation(lIlllIIIIl, lllIlIII(58)),
+local slIlI = (6866 * 4402) / 6866; -- Junk
+    Type = lllIlIII(59),
+    Default = false,
+    Callback = llllIIIlII(Value)
+_G.NoEyes = Value
+local lIMlI = (3677 * 8310) / 3677; -- Junk
+while _G.NoEyes do
+local lcIlI = (5327 * 2380) / 5327; -- Junk
+if workspace:FindFirstChild(lllIlIII(60)) then
+if game:GetService(lllIlIII(61)):FindFirstChild(lllIlIII(62)) then
+game:GetService(lllIlIII(63)):WaitForChild(lllIlIII(64)):WaitForChild(lllIlIII(65)):FireServer(-649)
+local IIQll = (2086 * 2093) / 2086; -- Junk
+end
+elseif workspace:FindFirstChild(lllIlIII(66)) then
+if game:GetService(lllIlIII(67)):FindFirstChild(lllIlIII(68)) then
+game:GetService(lllIlIII(69)):WaitForChild(lllIlIII(70)):WaitForChild(lllIlIII(71)):FireServer(0, -90, 0, false)
+local lzIIl = (1510 * 2145) / 1510; -- Junk
+end
+end
+task.wait()
+local IlldI = (7031 * 5910) / 7031; -- Junk
+end
+    end
+local IRlIl = (7782 * 4708) / 7782; -- Junk
+})
+
+local lllIIIIllI = Tabs.Tab1
+local IlllIlIIIl = lllIlIII(72)
+local llIIlIlIlI = lllIIIIllI:Dropdown({
+    Title = Translation(IlllIlIIIl, lllIlIII(73)),
+    Values = {lllIlIII(74), lllIlIII(75), lllIlIII(76), lllIlIII(77), lllIlIII(78), lllIlIII(79), lllIlIII(80), lllIlIII(81), lllIlIII(82), lllIlIII(83), lllIlIII(84)},
+    Value = {lllIlIII(85)},
+    Multi = true,
+    AllowNone = true,
+    Callback = llllIIIlII(Value) 
+local IllIY = (5264 * 8622) / 5264; -- Junk
+_G.EntityChoose = Value
+    end
+})
+
+lllIIIIllI:Toggle({
+    Title = Translation(IlllIlIIIl, lllIlIII(86)),
+local lIglI = (3304 * 3351) / 3304; -- Junk
+    Type = lllIlIII(87),
+local mlIlI = (9946 * 4410) / 9946; -- Junk
+    Default = false,
+    Callback = llllIIIlII(Value)
+_G.NotifyEntity = Value
+if _G.NotifyEntity then
+EntityChild = workspace.ChildAdded:Connect(llllIIIlII(child)
+for _, v in ipairs(_G.EntityChoose) do
+    if child.Name:find(v) then
+    repeat task.wait() until game.Players.LocalPlayer:DistanceFromCharacter(child:GetPivot().Position) < 1000 or not child:IsDescendantOf(workspace)
+local IIlll = (7554 * 4326) / 7554; -- Junk
+	    if child:IsDescendantOf(workspace) then
+			lllIlIIIIl:Notify({Title = v..Translation(IlllIlIIIl, lllIlIII(88)), Duration = 5})
+local IlIli = (5158 * 6145) / 5158; -- Junk
+			if _G.NotifyEntityChat then
+				if not _G.ChatNotify then
+					TextChat = lllIlIII(89)
+				else
+					TextChat = _G.ChatNotify
+local IlIlc = (8626 * 5705) / 8626; -- Junk
+				end
+				if TextChat then
+					game:GetService(lllIlIII(90)).TextChannels.RBXGeneral:SendAsync(TextChat..v..Translation(IlllIlIIIl, lllIlIII(91)))
+				end
+			end
+		end
+    end
+local IlIal = (2548 * 9852) / 2548; -- Junk
+end
+local lIIlf = (9663 * 8974) / 9663; -- Junk
+end)
+else
+if EntityChild then
+local lXIlI = (1835 * 3817) / 1835; -- Junk
+EntityChild:Disconnect()
+EntityChild = nil
+end
+local lIlAI = (2039 * 3052) / 2039; -- Junk
+end
+    end
+})
+
+lllIIIIllI:Button({
+local xlIlI = (9647 * 2238) / 9647; -- Junk
+    Title = lllIlIII(92),
+    Callback = llllIIIlII()
+local qIllI = (8432 * 3634) / 8432; -- Junk
+local llllIIIlII Deciphercode(v)
+local IllIlllIII = game.Players.LocalPlayer.PlayerGui:WaitForChild(lllIlIII(93)):WaitForChild(lllIlIII(94))
+
+local IlIIIlllIl = {[1] = lllIlIII(95),[2] = lllIlIII(96), [3] = lllIlIII(97), [4] = lllIlIII(98), [5] = lllIlIII(99)}
+    for i, v in pairs(v:WaitForChild(lllIlIII(100)):GetChildren()) do
+        if v:IsA(lllIlIII(101)) and v.Name ~= lllIlIII(102) then
+            for b, n in pairs(IllIlllIII:GetChildren()) do
+                if n:IsA(lllIlIII(103)) and n.Visible and v.ImageRectOffset == n.ImageRectOffset then
+                    IlIIIlllIl[tonumber(v.Name)] = n:FindFirstChild(lllIlIII(104)).Text 
+                end
+            end
+        end
+    end 
+    return IlIIIlllIl
+local nIllI = (5649 * 2407) / 5649; -- Junk
+end
+local IllIA = (6869 * 5598) / 6869; -- Junk
+local llllIIIlII CodeAll(v)
+	if v:IsA(lllIlIII(105)) and v.Name == lllIlIII(106) then
+        local IlIIIlllIl = table.concat(Deciphercode(v))
+        if IlIIIlllIl then
+	        lllIlIIIIl:Notify({Title = Translation(IlllIlIIIl, lllIlIII(107))..IlIIIlllIl, Duration = 5})
+			if _G.NotifyEntityChat then
+				if not _G.ChatNotify then
+local lOlII = (5634 * 6267) / 5634; -- Junk
+					TextChat = lllIlIII(108)
+				else
+					TextChat = _G.ChatNotify
+				end
+local llIII = (7521 * 5822) / 7521; -- Junk
+				if TextChat then
+					game:GetService(lllIlIII(109)).TextChannels.RBXGeneral:SendAsync(TextChat..IlIIIlllIl)
+local WllII = (7518 * 8755) / 7518; -- Junk
+				end
+local IlWIl = (9176 * 9794) / 9176; -- Junk
+			end
+	        if workspace:FindFirstChild(lllIlIII(110)) and Distance(workspace.Padlock:GetPivot().Position) <= 30 then
+				if game:GetService(lllIlIII(111)):FindFirstChild(lllIlIII(112)) then
+					game:GetService(lllIlIII(113)):WaitForChild(lllIlIII(114)):WaitForChild(lllIlIII(115)):FireServer(IlIIIlllIl)
+				end
+local XlIlI = (9403 * 4950) / 9403; -- Junk
+			end
+local IlzIl = (3876 * 3806) / 3876; -- Junk
+		end
+    end
+local IllIW = (3929 * 6816) / 3929; -- Junk
+end
+for i, v in pairs(game.Players.LocalPlayer.Character:GetChildren()) do
+local IllQI = (2963 * 7784) / 2963; -- Junk
+	CodeAll(v)
+local IllIq = (8583 * 1893) / 8583; -- Junk
+end
+for i, v in pairs(game.Players.LocalPlayer.Backpack:GetChildren()) do
+	CodeAll(v)
+end
+    end
+})
+local IlElI = (3334 * 5832) / 3334; -- Junk
+
+lllIIIIllI:Input({
+local IllID = (3845 * 4247) / 3845; -- Junk
+    Title = Translation(IlllIlIIIl, lllIlIII(116)),
+local IllFI = (1081 * 1231) / 1081; -- Junk
+    Value = lllIlIII(117),
+    InputIcon = lllIlIII(118),
+    Type = lllIlIII(119),
+    Placeholder = lllIlIII(120),
+    Callback = llllIIIlII(Value) 
+local lIlZI = (4104 * 7693) / 4104; -- Junk
+_G.ChatNotify = Value
+    end
+})
+
+lllIIIIllI:Toggle({
+    Title = Translation(IlllIlIIIl, lllIlIII(121)),
+    Type = lllIlIII(122),
+    Default = false,
+local lIilI = (6407 * 7228) / 6407; -- Junk
+    Callback = llllIIIlII(Value)
+local LlIlI = (3822 * 9154) / 3822; -- Junk
+_G.NotifyEntityChat = Value
+    end
+})
+local lIlIh = (2689 * 1143) / 2689; -- Junk
+
+_G.Aura = {
+    lllIlIII(123),
+    lllIlIII(124),
+local lIluI = (7717 * 7748) / 7717; -- Junk
+    lllIlIII(125),
+local IDlIl = (7735 * 3133) / 7735; -- Junk
+    lllIlIII(126),
+    lllIlIII(127),
+local IlIln = (9113 * 2160) / 9113; -- Junk
+    lllIlIII(128),
+    lllIlIII(129),
+    lllIlIII(130),
+local BlIlI = (7549 * 3954) / 7549; -- Junk
+    lllIlIII(131),
+local lgIlI = (1574 * 2738) / 1574; -- Junk
+    lllIlIII(132),
+local IIlli = (1034 * 3116) / 1034; -- Junk
+}
+
+lllIIIIllI:Toggle({
+    Title = Translation(IlllIlIIIl, lllIlIII(133)),
+    Type = lllIlIII(134),
+local TlIIl = (9950 * 7410) / 9950; -- Junk
+    Default = false,
+    Callback = llllIIIlII(Value)
+local IllIX = (3863 * 8220) / 3863; -- Junk
+_G.AutoLoot = Value
+if _G.AutoLoot then
+local IlHlI = (1780 * 2285) / 1780; -- Junk
+lootables = {}
+local lhIIl = (8180 * 2019) / 8180; -- Junk
+local llllIIIlII LootCheck(v)
+local llIIx = (4667 * 9941) / 4667; -- Junk
+    if not table.find(lootables, v) and v:IsA(lllIlIII(135)) and table.find(_G.Aura, v.Name) then
+        table.insert(lootables, v)
+local IIlul = (3482 * 2703) / 3482; -- Junk
+    end
+local IlIlv = (3126 * 1670) / 3126; -- Junk
+end
+for _, v in ipairs(workspace:GetDescendants()) do
+if v:IsA(lllIlIII(136)) then
+local lIIql = (3993 * 5424) / 3993; -- Junk
+	LootCheck(v)
+local lIIel = (9142 * 4846) / 9142; -- Junk
+end
+end
+ChildAllNext = workspace.DescendantAdded:Connect(llllIIIlII(v)
+if v:IsA(lllIlIII(137)) then
+	LootCheck(v)
+end
+end)
+RemoveChild = workspace.DescendantRemoving:Connect(llllIIIlII(v)
+    for i = #lootables, 1, -1 do
+        if lootables[i] == v then
+            table.remove(lootables, i)
+            break
+local lIIrl = (2061 * 4886) / 2061; -- Junk
+        end
+    end
+local IlolI = (5023 * 7664) / 5023; -- Junk
+end)
+local IlFIl = (3053 * 7861) / 3053; -- Junk
+else
+if ChildAllNext then
+ChildAllNext:Disconnect()
+ChildAllNext = nil
+end
+if RemoveChild then
+RemoveChild:Disconnect()
+RemoveChild = nil
+end
+local llCII = (1034 * 6442) / 1034; -- Junk
+end
+local IllcI = (5402 * 3093) / 5402; -- Junk
+while _G.AutoLoot do
+local IlgIl = (4561 * 8597) / 4561; -- Junk
+for i, v in pairs(lootables) do
+local lIulI = (4507 * 3468) / 4507; -- Junk
+	if v:IsA(lllIlIII(138)) and table.find(_G.Aura, v.Name) and (v:GetAttribute(lllIlIII(139)) == nil or v:GetAttribute(lllIlIII(140)) <= 2) then
+local IlIlT = (2851 * 5705) / 2851; -- Junk
+		if Distance(v.Parent:GetPivot().Position) <= 12 then
+			fireproximityprompt(v)
+		end
+local lWIlI = (3401 * 5694) / 3401; -- Junk
+	end
+end
+task.wait(0.1)
+end
+    end
+})
+
+lllIIIIllI:Slider({
+    Title = Translation(IlllIlIIIl, lllIlIII(141)),
+    Step = 1,
+    Value = {
+local IIllW = (1858 * 6495) / 1858; -- Junk
+        Min = 16,
+local lIlIA = (3726 * 7589) / 3726; -- Junk
+        Max = 21,
+        Default = 16,
+    },
+    Callback = llllIIIlII(Value)
+_G.WalkSpeedTp = Value
+    end
+local IlrlI = (2025 * 9250) / 2025; -- Junk
+})
+
+lllIIIIllI:Toggle({
+    Title = Translation(IlllIlIIIl, lllIlIII(142)),
+local IlEIl = (1701 * 8773) / 1701; -- Junk
+    Type = lllIlIII(143),
+    Default = false,
+    Callback = llllIIIlII(Value)
+_G.SpeedWalk = Value
+local IllIz = (9041 * 1214) / 9041; -- Junk
+while _G.SpeedWalk do
+if game.Players.LocalPlayer.Character:FindFirstChild(lllIlIII(144)) then
+game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = _G.WalkSpeedTp
+end
+local IlaIl = (4132 * 9590) / 4132; -- Junk
+task.wait()
+end
+local lIbIl = (3331 * 4625) / 3331; -- Junk
+    end
+})
+local IllIl = (8217 * 9548) / 8217; -- Junk
+
+local IlllIIlIIl = Tabs.Tab2
+local IllIlIlIIl = lllIlIII(145)
+local IlleI = (8351 * 5891) / 8351; -- Junk
+
+IlllIIlIIl:Toggle({
+    Title = Translation(IllIlIlIIl, (lllIIlIIlI and lllIlIII(146)) or (lIIlIllIlI and lllIlIII(147))),
+    Type = lllIlIII(148),
+local lIlVI = (3753 * 4428) / 3753; -- Junk
+    Default = false,
+    Callback = llllIIIlII(Value)
+local yllII = (9890 * 5209) / 9890; -- Junk
+_G.EspKey = Value
+local IllIi = (3190 * 7197) / 3190; -- Junk
+if _G.EspKey == false then
+_G.KeyAdd = {}
+local FIlIl = (4334 * 5455) / 4334; -- Junk
+if KeySpawn then
+KeySpawn:Disconnect()
+KeySpawn = nil
+end
+local GlIlI = (8811 * 9957) / 8811; -- Junk
+if KeyRemove then
+KeyRemove:Disconnect()
+KeyRemove = nil
+local IIllv = (9252 * 1189) / 9252; -- Junk
+end
+for _, v in pairs(workspace:GetDescendants()) do 
+local lIlIJ = (1936 * 4209) / 1936; -- Junk
+if v.Name:find(lllIlIII(149)) or v.Name == lllIlIII(150) or v.Name:find(lllIlIII(151)) then
+local lIKlI = (6739 * 4045) / 6739; -- Junk
+for i, z in pairs(v:GetChildren()) do
+if z.Name:find(lllIlIII(152)) then
+local IlVlI = (9559 * 2886) / 9559; -- Junk
+z:Destroy()
+end
+end
+local IlRlI = (8376 * 8265) / 8376; -- Junk
+end
+end
+else
+local ljIlI = (4101 * 3674) / 4101; -- Junk
+llllIIIlII Keys(v)
+if ((v.Name:find(lllIlIII(153)) or v.Name:find(lllIlIII(154))) and v:FindFirstChild(lllIlIII(155))) or (v.Name == lllIlIII(156) and v.PrimaryPart) then
+if v:FindFirstChild(lllIlIII(157)) then
+	v:FindFirstChild(lllIlIII(158)).FillColor = _G.ColorLight or Color3.fromRGB(255, 255, 255)
+local eIlIl = (1041 * 3283) / 1041; -- Junk
+	v:FindFirstChild(lllIlIII(159)).OutlineColor = _G.ColorLight or Color3.fromRGB(255, 255, 255)
+local lIXlI = (2062 * 7870) / 2062; -- Junk
+end
+local IPllI = (6647 * 5874) / 6647; -- Junk
+if _G.EspHighlight == true and v:FindFirstChild(lllIlIII(160)) == nil then
+	local IIlIIlllIl = Instance.new(lllIlIII(161))
+	IIlIIlllIl.Name = lllIlIII(162)
+local IliIl = (8866 * 3257) / 8866; -- Junk
+	IIlIIlllIl.FillColor = Color3.fromRGB(255, 255, 255) 
+	IIlIIlllIl.OutlineColor = Color3.fromRGB(255, 255, 255) 
+	IIlIIlllIl.FillTransparency = 0.5
+local lIlsI = (1708 * 7475) / 1708; -- Junk
+	IIlIIlllIl.OutlineTransparency = 0
+local lIlNI = (8409 * 1371) / 8409; -- Junk
+	IIlIIlllIl.Adornee = v
+local IlIlh = (7663 * 3479) / 7663; -- Junk
+	IIlIIlllIl.Parent = v
+	elseif _G.EspHighlight == false and v:FindFirstChild(lllIlIII(163)) then
+	v:FindFirstChild(lllIlIII(164)):Destroy()
+local llIIO = (8872 * 4491) / 8872; -- Junk
+end
+local IlGlI = (5917 * 1083) / 5917; -- Junk
+if v:FindFirstChild(lllIlIII(165)) and v[lllIlIII(166)]:FindFirstChild(lllIlIII(167)) then
+	v[lllIlIII(168)]:FindFirstChild(lllIlIII(169)).Text = 
+	        (_G.EspName == true and ((v.Name == lllIlIII(170) and lllIlIII(171)) or (v.Name:find(lllIlIII(172)) and lllIlIII(173)) or (v.Name:find(lllIlIII(174)) and lllIlIII(175))) or lllIlIII(176))..
+            (_G.EspDistance == true and lllIlIII(177)..string.format(lllIlIII(178), Distance((v.Name == lllIlIII(179) and v.PrimaryPart.Position) or ((v.Name:find(lllIlIII(180)) or v.Name:find(lllIlIII(181))) and v.Hitbox.Position)))..lllIlIII(182) or lllIlIII(183))
+    v[lllIlIII(184)]:FindFirstChild(lllIlIII(185)).TextSize = _G.EspGuiTextSize or 15
+local IlIql = (6938 * 1972) / 6938; -- Junk
+    v[lllIlIII(186)]:FindFirstChild(lllIlIII(187)).TextColor3 = _G.EspGuiTextColor or Color3.new(255, 255, 255)
+end
+local IXllI = (6527 * 3938) / 6527; -- Junk
+if _G.EspGui == true and v:FindFirstChild(lllIlIII(188)) == nil then
+local IgIll = (6709 * 4518) / 6709; -- Junk
+	GuiEsp = Instance.new(lllIlIII(189), v)
+	GuiEsp.Adornee = v
+local WIlIl = (8769 * 6001) / 8769; -- Junk
+	GuiEsp.Name = lllIlIII(190)
+local lIlIV = (3019 * 2265) / 3019; -- Junk
+	GuiEsp.Size = UDim2.new(0, 100, 0, 150)
+	GuiEsp.AlwaysOnTop = true
+local llIIs = (3129 * 5037) / 3129; -- Junk
+	GuiEspText = Instance.new(lllIlIII(191), GuiEsp)
+	GuiEspText.BackgroundTransparency = 1
+	GuiEspText.Font = Enum.Font.Code
+local IllIK = (6209 * 3430) / 6209; -- Junk
+	GuiEspText.Size = UDim2.new(0, 100, 0, 100)
+	GuiEspText.TextSize = 15
+	GuiEspText.TextColor3 = Color3.new(0,0,0) 
+	GuiEspText.TextStrokeTransparency = 0.5
+local lloII = (4126 * 7169) / 4126; -- Junk
+	GuiEspText.Text = lllIlIII(192)
+	local lIlIlIIlIl = Instance.new(lllIlIII(193))
+	lIlIlIIlIl.Color = Color3.new(0, 0, 0)
+	lIlIlIIlIl.Thickness = 1.5
+local yIlIl = (2007 * 7364) / 2007; -- Junk
+	lIlIlIIlIl.Parent = GuiEspText
+local llAII = (1453 * 5152) / 1453; -- Junk
+	elseif _G.EspGui == false and v:FindFirstChild(lllIlIII(194)) then
+	v:FindFirstChild(lllIlIII(195)):Destroy()
+local lIILl = (7609 * 4142) / 7609; -- Junk
+end
+end
+end
+local llllIIIlII CheckKey(v)
+    if not table.find(_G.KeyAdd, v) and ((v.Name:find(lllIlIII(196)) or v.Name:find(lllIlIII(197))) and v:FindFirstChild(lllIlIII(198))) or (v.Name == lllIlIII(199) and v.PrimaryPart) then
+local IlXIl = (5397 * 3813) / 5397; -- Junk
+        table.insert(_G.KeyAdd, v)
+local lITlI = (8270 * 9540) / 8270; -- Junk
+    end
+end
+for _, v in ipairs(workspace:GetDescendants()) do
+	CheckKey(v)
+end
+KeySpawn = workspace.DescendantAdded:Connect(llllIIIlII(v)
+    CheckKey(v)
+end)
+KeyRemove = workspace.DescendantRemoving:Connect(llllIIIlII(v)
+    for i = #_G.KeyAdd, 1, -1 do
+        if _G.KeyAdd[i] == v then
+            table.remove(_G.KeyAdd, i)
+            break
+local aIlIl = (2709 * 5852) / 2709; -- Junk
+        end
+local IlIlS = (2217 * 9122) / 2217; -- Junk
+    end
+end)
+local IlplI = (9511 * 6817) / 9511; -- Junk
+end
+while _G.EspKey do
+local lIlmI = (6606 * 9862) / 6606; -- Junk
+for i, v in pairs(_G.KeyAdd) do
+local lIlIf = (5096 * 3545) / 5096; -- Junk
+if v:IsA(lllIlIII(200)) then
+local IlIVl = (1437 * 8457) / 1437; -- Junk
+Keys(v)
+end
+local lIJlI = (3076 * 6707) / 3076; -- Junk
+end
+local IlHIl = (9890 * 6448) / 9890; -- Junk
+task.wait()
+local IIHll = (2168 * 8198) / 2168; -- Junk
+end
+    end
+})
+
+IlllIIlIIl:Toggle({
+local IllYI = (4977 * 7865) / 4977; -- Junk
+    Title = Translation(IllIlIlIIl, lllIlIII(201)),
+    Type = lllIlIII(202),
+local IlIlx = (5801 * 9275) / 5801; -- Junk
+    Default = false,
+local IIllR = (8608 * 2916) / 8608; -- Junk
+    Callback = llllIIIlII(Value)
+local IlpIl = (5389 * 3105) / 5389; -- Junk
+_G.EspDoor = Value
+if _G.EspDoor == false then
+for _, v in pairs(game.Workspace:FindFirstChild(lllIlIII(203)):GetChildren()) do 
+if v:isA(lllIlIII(204)) then
+for i, z in pairs(v:GetChildren()) do
+if z.Name:find(lllIlIII(205)) then
+local IlIAl = (7865 * 2733) / 7865; -- Junk
+z:Destroy()
+end
+local IlISl = (3044 * 2356) / 3044; -- Junk
+end
+end
+local lIlIL = (5034 * 7210) / 5034; -- Junk
+end
+end
+while _G.EspDoor do
+for i, v in pairs(game.Workspace:FindFirstChild(lllIlIII(206)):GetChildren()) do
+if v:IsA(lllIlIII(207)) and v:FindFirstChild(lllIlIII(208)) and v.Door:FindFirstChild(lllIlIII(209)) then
+if v:FindFirstChild(lllIlIII(210)) then
+	v:FindFirstChild(lllIlIII(211)).FillColor = _G.ColorLight or Color3.fromRGB(255, 255, 255)
+	v:FindFirstChild(lllIlIII(212)).OutlineColor = _G.ColorLight or Color3.fromRGB(255, 255, 255)
+end
+if _G.EspHighlight == true and v:FindFirstChild(lllIlIII(213)) == nil then
+	local IIlIIlllIl = Instance.new(lllIlIII(214))
+	IIlIIlllIl.Name = lllIlIII(215)
+	IIlIIlllIl.FillColor = Color3.fromRGB(255, 255, 255) 
+local IlIEl = (2952 * 1843) / 2952; -- Junk
+	IIlIIlllIl.OutlineColor = Color3.fromRGB(255, 255, 255) 
+local IlIdl = (7710 * 8037) / 7710; -- Junk
+	IIlIIlllIl.FillTransparency = 0.5
+	IIlIIlllIl.OutlineTransparency = 0
+local llIIo = (8233 * 7592) / 8233; -- Junk
+	IIlIIlllIl.Adornee = v.Door
+	IIlIIlllIl.Parent = v
+	elseif _G.EspHighlight == false and v:FindFirstChild(lllIlIII(216)) then
+local IllsI = (6690 * 9664) / 6690; -- Junk
+	v:FindFirstChild(lllIlIII(217)):Destroy()
+end
+if v:FindFirstChild(lllIlIII(218)) and v[lllIlIII(219)]:FindFirstChild(lllIlIII(220)) then
+local DlIlI = (9625 * 2349) / 9625; -- Junk
+	v[lllIlIII(221)]:FindFirstChild(lllIlIII(222)).Text = 
+	        (_G.EspName == true and lllIlIII(223)..((v.Door:FindFirstChild(lllIlIII(224)) and v.Door.Sign:FindFirstChild(lllIlIII(225)) and v.Door.Sign.Stinker.Text) or (v.Door.Sign:FindFirstChild(lllIlIII(226)) and v.Door.Sign.SignText.Text)):gsub(lllIlIII(227), lllIlIII(228))..(v.Door:FindFirstChild(lllIlIII(229)) and lllIlIII(230) or lllIlIII(231)) or lllIlIII(232))..
+            (_G.EspDistance == true and lllIlIII(233)..string.format(lllIlIII(234), Distance(v.Door.Door.Position))..lllIlIII(235) or lllIlIII(236))
+    v[lllIlIII(237)]:FindFirstChild(lllIlIII(238)).TextSize = _G.EspGuiTextSize or 15
+    v[lllIlIII(239)]:FindFirstChild(lllIlIII(240)).TextColor3 = _G.EspGuiTextColor or Color3.new(255, 255, 255)
+end
+local IlIlu = (2478 * 6862) / 2478; -- Junk
+if _G.EspGui == true and v:FindFirstChild(lllIlIII(241)) == nil then
+local lIlIS = (7789 * 6086) / 7789; -- Junk
+	GuiEsp = Instance.new(lllIlIII(242), v)
+	GuiEsp.Adornee = v.Door
+	GuiEsp.Name = lllIlIII(243)
+	GuiEsp.Size = UDim2.new(0, 100, 0, 150)
+local IlIil = (9378 * 4136) / 9378; -- Junk
+	GuiEsp.AlwaysOnTop = true
+local IllUI = (7201 * 3926) / 7201; -- Junk
+	GuiEspText = Instance.new(lllIlIII(244), GuiEsp)
+	GuiEspText.BackgroundTransparency = 1
+	GuiEspText.Font = Enum.Font.Code
+local lYIlI = (1064 * 8404) / 1064; -- Junk
+	GuiEspText.Size = UDim2.new(0, 100, 0, 100)
+	GuiEspText.TextSize = 15
+local IlIgl = (2012 * 3662) / 2012; -- Junk
+	GuiEspText.TextColor3 = Color3.new(0,0,0) 
+	GuiEspText.TextStrokeTransparency = 0.5
+	GuiEspText.Text = lllIlIII(245)
+	local lIlIlIIlIl = Instance.new(lllIlIII(246))
+	lIlIlIIlIl.Color = Color3.new(0, 0, 0)
+	lIlIlIIlIl.Thickness = 1.5
+	lIlIlIIlIl.Parent = GuiEspText
+	elseif _G.EspGui == false and v:FindFirstChild(lllIlIII(247)) then
+	v:FindFirstChild(lllIlIII(248)):Destroy()
+local GIlIl = (1643 * 9543) / 1643; -- Junk
+end
+end
+end
+task.wait()
+end
+    end
+})
+local IlIlq = (9002 * 8202) / 9002; -- Junk
+
+if lllIIlIIlI then
+local IllnI = (6344 * 2678) / 6344; -- Junk
+IlllIIlIIl:Toggle({
+local IlhlI = (2704 * 2457) / 2704; -- Junk
+    Title = Translation(IllIlIlIIl, lllIlIII(249)),
+    Type = lllIlIII(250),
+    Default = false,
+local IIlPl = (4151 * 5916) / 4151; -- Junk
+    Callback = llllIIIlII(Value)
+_G.EspBook = Value
+if _G.EspBook == false then
+_G.BookAdd = {}
+local IlluI = (9932 * 7603) / 9932; -- Junk
+if BookSpawn then
+local lIlIZ = (5170 * 1108) / 5170; -- Junk
+BookSpawn:Disconnect()
+local IlITl = (3355 * 6085) / 3355; -- Junk
+BookSpawn = nil
+end
+if BookRemove then
+BookRemove:Disconnect()
+BookRemove = nil
+end
+for _, v in pairs(workspace:GetDescendants()) do 
+if v.Name:find(lllIlIII(251)) then
+for i, z in pairs(v:GetChildren()) do
+if z.Name:find(lllIlIII(252)) then
+local IlIlM = (2709 * 5776) / 2709; -- Junk
+z:Destroy()
+local lIlxI = (8929 * 2745) / 8929; -- Junk
+end
+end
+end
+local IrllI = (1398 * 8683) / 1398; -- Junk
+end
+else
+local wlIlI = (8054 * 8729) / 8054; -- Junk
+llllIIIlII Books(v)
+if v.Name:find(lllIlIII(253)) and v.PrimaryPart then
+local IlZIl = (8637 * 4465) / 8637; -- Junk
+if v:FindFirstChild(lllIlIII(254)) then
+	v:FindFirstChild(lllIlIII(255)).FillColor = _G.ColorLight or Color3.fromRGB(255, 255, 255)
+local IllSI = (1086 * 5487) / 1086; -- Junk
+	v:FindFirstChild(lllIlIII(256)).OutlineColor = _G.ColorLight or Color3.fromRGB(255, 255, 255)
+local lleII = (1157 * 4709) / 1157; -- Junk
+end
+if _G.EspHighlight == true and v:FindFirstChild(lllIlIII(257)) == nil then
+	local IIlIIlllIl = Instance.new(lllIlIII(258))
+	IIlIIlllIl.Name = lllIlIII(259)
+local WIllI = (9516 * 9645) / 9516; -- Junk
+	IIlIIlllIl.FillColor = Color3.fromRGB(255, 255, 255) 
+	IIlIIlllIl.OutlineColor = Color3.fromRGB(255, 255, 255) 
+local glIlI = (8574 * 9579) / 8574; -- Junk
+	IIlIIlllIl.FillTransparency = 0.5
+	IIlIIlllIl.OutlineTransparency = 0
+local qlIlI = (6794 * 1616) / 6794; -- Junk
+	IIlIIlllIl.Adornee = v
+	IIlIIlllIl.Parent = v
+	elseif _G.EspHighlight == false and v:FindFirstChild(lllIlIII(260)) then
+local VllII = (4334 * 4961) / 4334; -- Junk
+	v:FindFirstChild(lllIlIII(261)):Destroy()
+end
+if v:FindFirstChild(lllIlIII(262)) and v[lllIlIII(263)]:FindFirstChild(lllIlIII(264)) then
+	v[lllIlIII(265)]:FindFirstChild(lllIlIII(266)).Text = 
+	        (_G.EspName == true and lllIlIII(267) or lllIlIII(268))..
+            (_G.EspDistance == true and lllIlIII(269)..string.format(lllIlIII(270), Distance(v.PrimaryPart.Position))..lllIlIII(271) or lllIlIII(272))
+    v[lllIlIII(273)]:FindFirstChild(lllIlIII(274)).TextSize = _G.EspGuiTextSize or 15
+local IllII = (9091 * 6315) / 9091; -- Junk
+    v[lllIlIII(275)]:FindFirstChild(lllIlIII(276)).TextColor3 = _G.EspGuiTextColor or Color3.new(255, 255, 255)
+end
+if _G.EspGui == true and v:FindFirstChild(lllIlIII(277)) == nil then
+	GuiEsp = Instance.new(lllIlIII(278), v)
+	GuiEsp.Adornee = v
+	GuiEsp.Name = lllIlIII(279)
+local lIllI = (9551 * 1241) / 9551; -- Junk
+	GuiEsp.Size = UDim2.n
